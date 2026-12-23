@@ -1,0 +1,52 @@
+# ============================================================================
+# MediConnect - Render Blueprint (render.yaml)
+# Push this repo to GitHub, then on Render: New -> Blueprint -> Select Repo
+# ============================================================================
+
+databases:
+  - name: mediconnect-db
+    databaseName: mediconnect
+    user: mediconnect
+    plan: free
+
+services:
+  # 1. FastAPI Backend Service
+  - type: web
+    name: mediconnect-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mediconnect-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false  # Set to your frontend Render URL, e.g. https://mediconnect-frontend.onrender.com
+      - key: UPLOAD_DIR
+        value: /tmp/mediconnect_uploads
+
+  # 2. Next.js Frontend Service
+  - type: web
+    name: mediconnect-frontend
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm start -- -H 0.0.0.0 -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.1
+      - key: NEXT_PUBLIC_API_URL
+        sync: false  # Set to your backend Render URL, e.g. https://mediconnect-backend.onrender.com

@@ -1,0 +1,36 @@
+# Environment & Secrets (NEVER commit real secrets!)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Python / FastAPI Backend
+backend/.venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Next.js / Node Frontend
+frontend/node_modules/
+node_modules/
+frontend/.next/
+.next/
+frontend/out/
+out/
+npm-debug.log*
+yarn-error.log*
+
+# Archives & OS / Editor files
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/settings.json
