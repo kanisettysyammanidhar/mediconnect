@@ -33,7 +33,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        sync: false  # Set to your frontend Render URL, e.g. https://mediconnect-frontend.onrender.com
+        value: https://mediconnect-frontend-zzu4.onrender.com,http://localhost:3000
       - key: UPLOAD_DIR
         value: /tmp/mediconnect_uploads
 
@@ -47,6 +47,6 @@ services:
     startCommand: npm start -- -H 0.0.0.0 -p $PORT
     envVars:
       - key: NODE_VERSION
-        value: 20.18.1
+        value: 22.16.0
       - key: NEXT_PUBLIC_API_URL
-        sync: false  # Set to your backend Render URL, e.g. https://mediconnect-backend.onrender.com
+        value: http://localhost:8000
